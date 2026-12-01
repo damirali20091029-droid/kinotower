@@ -43,6 +43,26 @@ class FilmController extends Controller
         return redirect()->route('admin.films.index')->with('success', 'Фильм добавлен');
     }
 
+    public function show(Film $film)
+    {
+        $film->load(['country', 'categories']);
+
+        $reviews = $film->reviews()
+            ->with(['user' => fn ($q) => $q->withTrashed()])
+            ->latest()
+            ->limit(5)
+            ->get();
+
+        $stats = [
+            'avg' => $film->ratings()->avg('ball'),
+            'ratings_count' => $film->ratings()->count(),
+            'reviews_count' => $film->reviews()->count(),
+            'approved_count' => $film->reviews()->where('is_approved', 1)->count(),
+        ];
+
+        return view('admin.films.show', compact('film', 'reviews', 'stats'));
+    }
+
     public function edit(Film $film)
     {
         return view('admin.films.form', [
@@ -69,13 +89,14 @@ class FilmController extends Controller
     {
         return [
             'name' => ['required', 'string', 'max:150'],
+            'description' => ['nullable', 'string', 'max:5000'],
             'country_id' => ['required', 'exists:countries,id'],
             'duration' => ['required', 'integer', 'min:1', 'max:65535'],
             'year_of_issue' => ['required', 'integer', 'between:1901,2155'],
             'age' => ['required', 'integer', 'min:0', 'max:21'],
-            'link_img' => ['nullable', 'string', 'max:255'],
-            'link_kinopoisk' => ['nullable', 'url', 'max:255'],
-            'link_video' => ['required', 'url', 'max:255'],
+            'link_img' => ['nullable', 'url:http,https', 'max:255'],
+            'link_kinopoisk' => ['nullable', 'url:http,https', 'max:255'],
+            'link_video' => ['required', 'url:http,https', 'max:255'],
         ];
     }
 }

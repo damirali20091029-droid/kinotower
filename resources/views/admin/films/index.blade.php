@@ -44,20 +44,24 @@
                         <th>Год</th>
                         <th>Мин.</th>
                         <th>Возраст</th>
-                        <th style="width: 380px">Действия</th>
+                        <th style="width: 480px">Действия</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($films as $film)
                         <tr>
                             <td>{{ $film->id }}</td>
-                            <td>{{ $film->name }}</td>
+                            <td>
+                                <a href="{{ route('admin.films.show', $film) }}">{{ $film->name }}</a>
+                            </td>
                             <td>{{ $film->country->name ?? '—' }}</td>
                             <td>{{ $film->categories->pluck('name')->join(', ') ?: '—' }}</td>
                             <td>{{ $film->year_of_issue }}</td>
                             <td>{{ $film->duration }}</td>
                             <td>{{ $film->age }}+</td>
                             <td>
+                                <a href="{{ route('admin.films.show', $film) }}"
+                                   class="btn btn-sm btn-primary"><i class="fas fa-eye"></i> Открыть</a>
                                 <a href="{{ route('admin.films.categories.index', $film) }}"
                                    class="btn btn-sm btn-secondary">Жанры</a>
                                 <a href="{{ route('admin.reviews.index', ['film_id' => $film->id]) }}"

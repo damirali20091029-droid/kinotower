@@ -14,7 +14,7 @@ class Film extends Model
     use HasFactory, SoftDeletes;
 
     protected $fillable = [
-        'name', 'country_id', 'duration', 'year_of_issue', 'age',
+        'name', 'description', 'country_id', 'duration', 'year_of_issue', 'age',
         'link_img', 'link_kinopoisk', 'link_video',
     ];
 

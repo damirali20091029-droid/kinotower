@@ -16,7 +16,7 @@ class UserFactory extends Factory
         return [
             'fio' => fake()->name(),
             'birthday' => fake()->date(),
-            'gender_id' => Gender::query()->inRandomOrder()->value('id'),
+            'gender_id' => Gender::query()->inRandomOrder()->value('id') ?? Gender::factory(),
             'email' => fake()->unique()->safeEmail(),
             'password' => 'password',
         ];
